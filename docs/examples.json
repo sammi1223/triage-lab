@@ -1,0 +1,46 @@
+{
+  "train": {
+    "Access": [
+      "Reset password link expired",
+      "Unable to sign in to my account",
+      "Login code did not arrive",
+      "Unlock a locked account",
+      "Invite link expired for a new teammate",
+      "Two factor authentication failed"
+    ],
+    "Billing": [
+      "Card charged twice for the subscription",
+      "Download a copy of the invoice",
+      "Payment declined for renewal",
+      "Refund the duplicate charge",
+      "Update billing address on the receipt",
+      "Cancel the paid subscription"
+    ],
+    "Sync": [
+      "Offline changes are missing on my laptop",
+      "Sync keeps failing between devices",
+      "Upload stuck at zero percent",
+      "Old files appeared after sync",
+      "Changes are not visible on the phone",
+      "Conflicting edits after reconnecting"
+    ]
+  },
+  "holdout": [
+    ["Access", "My password reset email never came"],
+    ["Access", "Cannot sign in from another browser"],
+    ["Access", "Authentication failed again"],
+    ["Access", "The login code has expired"],
+    ["Billing", "Please refund this charge"],
+    ["Billing", "My card was charged for the same month twice"],
+    ["Billing", "Where is my latest invoice?"],
+    ["Billing", "Can I get a PDF for last month?"],
+    ["Sync", "Phone still shows old files"],
+    ["Sync", "My offline edits disappeared"],
+    ["Sync", "Upload is stuck again"],
+    ["Sync", "Devices show different changes"],
+    ["Review", "Change the theme to dark mode"],
+    ["Review", "Do you have a partner program?"],
+    ["Review", "Login or billing problem"],
+    ["Review", "Where is the nearest office?"]
+  ]
+}
