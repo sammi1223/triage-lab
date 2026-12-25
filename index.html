@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Triage Lab · Ticket routing</title><link rel="stylesheet" href="/style.css">
+<script defer src="/app.js"></script>
+</head>
+<body>
+<header><div><strong><span aria-hidden="true">◩</span> Triage Lab</strong><small>Local demo · Synthetic cases</small></div></header>
+<main>
+<h1>Where should this ticket go?</h1>
+<p>Compare a ticket with 18 labeled examples. Send uncertain matches to a person.</p>
+<section class="grid">
+<div>
+<label for="ticket">Ticket</label>
+<textarea id="ticket" maxlength="300" rows="3">My card was charged twice this month</textarea>
+<div id="samples"><button>Billing</button><button>Ambiguous</button><button>Unseen words</button></div>
+<label for="cutoff">Minimum similarity <output id="value">0.36</output></label>
+<input type="range" id="cutoff" min="0" max="1" step="0.01" value="0.36">
+<small>A gap below 0.10 between the top two scores also triggers review.</small>
+</div>
+<div>
+<div class="line"><b>Suggested queue</b><strong id="queue" aria-live="polite">…</strong></div>
+<div id="bars"></div>
+<p id="explain"></p>
+<div class="line"><select id="decision" aria-label="Final queue"><option>Access</option><option>Billing</option><option>Sync</option><option>Review</option></select><button id="save" disabled>Save decision</button></div>
+<small id="notice" role="status"></small>
+</div>
+</section>
+<h2>Evaluation</h2>
+<p>Move the threshold to see how many tickets the model routes automatically. Scores measure text similarity, not probability.</p>
+<div id="metrics"></div>
+<details open><summary>Held-out cases</summary>
+<table><thead><tr><th>Ticket</th><th>Expected</th><th>Predicted</th></tr></thead><tbody id="cases"></tbody></table>
+</details>
+<details><summary>Saved decisions · latest 30 tickets</summary><p>Stored in local SQLite. Select a ticket to revise it. Reviews never change the model.</p><div id="history"></div></details>
+</main>
+</body></html>
