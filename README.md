@@ -1,5 +1,9 @@
 # Triage Lab
 
+**[Launch the live demo ↗](https://sammi1223.github.io/triage-lab/)**
+
+Try the examples immediately in your browser. The [browser version](docs/router.mjs) runs the classifier locally and keeps the latest 30 reviews in browser storage. The Python version below uses an HTTP API and a SQLite database. Both versions use the same synthetic cases.
+
 [![Triage Lab checks](https://github.com/sammi1223/triage-lab/actions/workflows/checks.yml/badge.svg)](https://github.com/sammi1223/triage-lab/actions/workflows/checks.yml)
 
 A local web app that routes support tickets to **Access**, **Billing** or **Sync**. When the evidence is weak or two queues are too close to call, the app asks a person to decide.
