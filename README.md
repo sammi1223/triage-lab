@@ -1,5 +1,7 @@
 # Triage Lab
 
+[![Triage Lab checks](https://github.com/sammi1223/triage-lab/actions/workflows/checks.yml/badge.svg)](https://github.com/sammi1223/triage-lab/actions/workflows/checks.yml)
+
 A local web app that routes support tickets to **Access**, **Billing** or **Sync**. When the evidence is weak or two queues are too close to call, the app asks a person to decide.
 
 [Classifier](model.py) · [HTTP API and SQLite](server.py) · [Browser UI](app.js) · [Tests](test_triage.py) · [Synthetic data](examples.json)
