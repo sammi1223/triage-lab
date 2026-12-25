@@ -1,0 +1,32 @@
+name: Triage Lab checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test routing and concurrent reviews
+        run: python3 -m unittest -v
+      - name: Check scripts and print evaluation results
+        run: |
+          node --check app.js
+          python3 model.py
+      - name: Exercise the HTTP server and SQLite
+        run: python3 smoke.py
+      - name: Render the default ticket in Chrome
+        run: |
+          python3 server.py &
+          pid=$!
+          trap 'kill "$pid"' EXIT
+          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8765/ -o /dev/null
+          google-chrome --headless --disable-gpu --virtual-time-budget=5000 --dump-dom http://127.0.0.1:8765/ > "$RUNNER_TEMP/page.html"
+          grep -q 'id="queue".*>Billing</strong>' "$RUNNER_TEMP/page.html"
+          grep -q '15 / 16' "$RUNNER_TEMP/page.html"
